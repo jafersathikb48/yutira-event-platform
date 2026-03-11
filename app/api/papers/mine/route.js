@@ -4,8 +4,9 @@ import dbConnect from '@/lib/mongodb';
 import PaperSubmission from '@/models/PaperSubmission';
 import User from '@/models/User';
 import { requireAuth } from '@/lib/requireAuth';
+import { apiHandler } from '@/lib/apiHandler';
 
-export async function GET() {
+export const GET = apiHandler(async () => {
   const payload = requireAuth();
 
   await dbConnect();
@@ -22,4 +23,4 @@ export async function GET() {
     remarks: paper.remarks,
     pdfUrl: paper.pdfUrl
   });
-}
+});

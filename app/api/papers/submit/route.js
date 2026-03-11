@@ -5,10 +5,11 @@ import PaperSubmission from '@/models/PaperSubmission';
 import User from '@/models/User';
 import { requireAuth } from '@/lib/requireAuth';
 import { paperPresentation } from '@/lib/data';
+import { apiHandler, readJson } from '@/lib/apiHandler';
 
-export async function POST(req) {
+export const POST = apiHandler(async (req) => {
   const payload = requireAuth();
-  const body = await req.json();
+  const body = await readJson(req);
   const { title, degree, yearOfStudy, otherAuthors, pdfUrl } = body;
 
   if (!title || !degree || !yearOfStudy || !otherAuthors || !pdfUrl) {
@@ -57,4 +58,4 @@ export async function POST(req) {
     remarks: created.remarks,
     pdfUrl: created.pdfUrl
   });
-}
+});
