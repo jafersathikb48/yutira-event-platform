@@ -3,12 +3,13 @@ import { NextResponse } from 'next/server';
 import dbConnect from '@/lib/mongodb';
 import User from '@/models/User';
 import { requireAdmin } from '@/lib/requireAuth';
+import { apiHandler } from '@/lib/apiHandler';
 
 function escapeRegex(input) {
   return input.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 }
 
-export async function GET(req) {
+export const GET = apiHandler(async (req) => {
   requireAdmin();
 
   const { searchParams } = new URL(req.url);
@@ -70,4 +71,4 @@ export async function GET(req) {
     total,
     totalPages: Math.max(1, Math.ceil(total / limit))
   });
-}
+});

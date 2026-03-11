@@ -3,12 +3,12 @@ import dbConnect from '@/lib/mongodb';
 import User from '@/models/User';
 import PaperSubmission from '@/models/PaperSubmission';
 import { requireAdmin } from '@/lib/requireAuth';
+import { apiHandler } from '@/lib/apiHandler';
 import * as XLSX from 'xlsx';
 
-export async function GET() {
-  try {
-    requireAdmin();
-    await dbConnect();
+export const GET = apiHandler(async () => {
+  requireAdmin();
+  await dbConnect();
 
     const users = await User.find({}).lean();
     const papers = await PaperSubmission.find({}).lean();
@@ -56,7 +56,4 @@ export async function GET() {
           "attachment; filename=Yutira_Registrations.xlsx",
       },
     });
-  } catch (error) {
-    return NextResponse.json({ error: error.message }, { status: 500 });
-  }
-}
+});

@@ -5,8 +5,9 @@ import dbConnect from '@/lib/mongodb';
 import User from '@/models/User';
 import PaperSubmission from '@/models/PaperSubmission';
 import { requireAdmin } from '@/lib/requireAuth';
+import { apiHandler } from '@/lib/apiHandler';
 
-export async function GET() {
+export const GET = apiHandler(async () => {
   requireAdmin();
   await dbConnect();
 
@@ -46,4 +47,4 @@ export async function GET() {
       'Content-Disposition': 'attachment; filename="yutira-registrations.csv"'
     }
   });
-}
+});

@@ -3,10 +3,11 @@ import { NextResponse } from 'next/server';
 import dbConnect from '@/lib/mongodb';
 import PaperSubmission from '@/models/PaperSubmission';
 import { requireAdmin } from '@/lib/requireAuth';
+import { apiHandler, readJson } from '@/lib/apiHandler';
 
-export async function POST(req) {
+export const POST = apiHandler(async (req) => {
   requireAdmin();
-  const { yutiraId, status, remarks } = await req.json();
+  const { yutiraId, status, remarks } = await readJson(req);
 
   if (!yutiraId || !['submitted', 'accepted', 'rejected'].includes(status)) {
     return NextResponse.json({ error: 'Invalid request' }, { status: 400 });
@@ -23,4 +24,4 @@ export async function POST(req) {
   if (!paper) return NextResponse.json({ error: 'No submission found for this YUTIRA ID' }, { status: 404 });
 
   return NextResponse.json({ ok: true });
-}
+});

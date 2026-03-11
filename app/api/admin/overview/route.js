@@ -3,19 +3,18 @@ import dbConnect from '@/lib/mongodb';
 import User from '@/models/User';
 import PaperSubmission from '@/models/PaperSubmission';
 import { requireAdmin } from '@/lib/requireAuth';
+import { apiHandler } from '@/lib/apiHandler';
 
-export async function GET() {
-  try {
-    requireAdmin();
-    await dbConnect();
+export const GET = apiHandler(async () => {
+  requireAdmin();
+  await dbConnect();
 
-    const totalUsers = await User.countDocuments();
-    const generalPaid = await User.countDocuments({ 'general.paymentStatus': 'paid' });
-    const workshopPaid = await User.countDocuments({ 'workshop.paymentStatus': 'paid' });
-    const totalPapers = await PaperSubmission.countDocuments();
+  const [totalUsers, generalPaid, workshopPaid, totalPapers] = await Promise.all([
+    User.countDocuments(),
+    User.countDocuments({ 'general.paymentStatus': 'paid' }),
+    User.countDocuments({ 'workshop.paymentStatus': 'paid' }),
+    PaperSubmission.countDocuments()
+  ]);
 
-    return NextResponse.json({ totalUsers, generalPaid, workshopPaid, totalPapers });
-  } catch (error) {
-    return NextResponse.json({ error: error.message }, { status: 500 });
-  }
-}
+  return NextResponse.json({ totalUsers, generalPaid, workshopPaid, totalPapers });
+});
