@@ -4,9 +4,10 @@ import bcrypt from 'bcryptjs';
 import dbConnect from '@/lib/mongodb';
 import User from '@/models/User';
 import { sha256 } from '@/lib/auth';
+import { apiHandler, readJson } from '@/lib/apiHandler';
 
-export async function POST(req) {
-  const { token, password } = await req.json();
+export const POST = apiHandler(async (req) => {
+  const { token, password } = await readJson(req);
   if (!token || !password) return NextResponse.json({ error: 'Missing token or password' }, { status: 400 });
 
   await dbConnect();
@@ -24,4 +25,4 @@ export async function POST(req) {
   await user.save();
 
   return NextResponse.json({ ok: true });
-}
+});

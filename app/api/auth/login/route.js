@@ -5,13 +5,14 @@ import { cookies } from 'next/headers';
 import dbConnect from '@/lib/mongodb';
 import User from '@/models/User';
 import { signJwt, getAuthCookieOptions } from '@/lib/auth';
+import { apiHandler, readJson } from '@/lib/apiHandler';
 
 function jsonError(message, status = 400) {
   return NextResponse.json({ error: message }, { status });
 }
 
-export async function POST(req) {
-  const { email, password } = await req.json();
+export const POST = apiHandler(async (req) => {
+  const { email, password } = await readJson(req);
   if (!email || !password) return jsonError('Email and password are required');
 
   const emailLower = String(email).toLowerCase().trim();
@@ -43,4 +44,4 @@ export async function POST(req) {
   cookies().set('yutira_token', token, getAuthCookieOptions());
 
   return NextResponse.json({ ok: true, role: 'user' });
-}
+});

@@ -6,8 +6,9 @@ import { sha256 } from '@/lib/auth';
 import { generateNextYutiraId } from '@/lib/yutiraIdGenerator';
 import { sendMail, h2, p, button, small } from '@/lib/mailer';
 import { PAYMENT_LINK } from '@/lib/data';
+import { apiHandler } from '@/lib/apiHandler';
 
-export async function GET(req) {
+export const GET = apiHandler(async (req) => {
   const { searchParams } = new URL(req.url);
   const token = searchParams.get('token');
 
@@ -63,4 +64,4 @@ export async function GET(req) {
   }
 
   return NextResponse.redirect(new URL('/login?verified=1', process.env.APP_URL));
-}
+});

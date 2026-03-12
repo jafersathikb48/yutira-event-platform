@@ -4,9 +4,10 @@ import dbConnect from '@/lib/mongodb';
 import User from '@/models/User';
 import { makeToken, sha256 } from '@/lib/auth';
 import { sendMail, h2, p, button, small } from '@/lib/mailer';
+import { apiHandler, readJson } from '@/lib/apiHandler';
 
-export async function POST(req) {
-  const { email } = await req.json();
+export const POST = apiHandler(async (req) => {
+  const { email } = await readJson(req);
   if (!email) return NextResponse.json({ error: 'Email required' }, { status: 400 });
 
   const emailLower = String(email).toLowerCase().trim();
@@ -45,4 +46,4 @@ export async function POST(req) {
   }
 
   return NextResponse.json({ ok: true });
-}
+});
