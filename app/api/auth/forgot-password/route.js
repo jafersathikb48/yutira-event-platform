@@ -3,6 +3,7 @@ import { NextResponse } from 'next/server';
 import dbConnect from '@/lib/mongodb';
 import User from '@/models/User';
 import { makeToken, sha256 } from '@/lib/auth';
+import { getAppUrl } from '@/lib/appUrl';
 import { sendMail, h2, p, button, small } from '@/lib/mailer';
 import { apiHandler, readJson } from '@/lib/apiHandler';
 
@@ -23,8 +24,7 @@ export const POST = apiHandler(async (req) => {
   user.resetTokenExpiresAt = new Date(Date.now() + 1000 * 60 * 30); // 30 minutes
   await user.save();
 
-  const baseUrl = process.env.APP_URL || 'https://yutira.psgtech.ac.in/';
-  const resetUrl = `${baseUrl}/reset-password/${token}`;
+  const resetUrl = `${getAppUrl()}/reset-password/${token}`;
 
   const contentHtml =
     h2('Reset your password') +

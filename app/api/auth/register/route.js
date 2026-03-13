@@ -5,6 +5,7 @@ import dbConnect from '@/lib/mongodb';
 import User from '@/models/User';
 import { makeToken, sha256 } from '@/lib/auth';
 import { sendMail, button, h2, p, small } from '@/lib/mailer';
+import { getAppUrl } from '@/lib/appUrl';
 import { psgEmailSuffix, REGISTRATION_CLOSE_ISO } from '@/lib/data';
 import departments from '@/lib/departments';
 import years from '@/lib/years';
@@ -87,8 +88,7 @@ export const POST = apiHandler(async (req) => {
     throw err;
   }
 
-  const baseUrl = process.env.APP_URL || 'https://yutira.psgtech.ac.in';
-  const verifyUrl = `${baseUrl}/api/auth/verify?token=${token}`;
+  const verifyUrl = `${getAppUrl()}/api/auth/verify?token=${token}`;
 
   const contentHtml =
     h2('Verify your email to complete registration') +

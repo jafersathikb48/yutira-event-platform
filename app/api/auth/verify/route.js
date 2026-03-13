@@ -6,6 +6,7 @@ import { sha256 } from '@/lib/auth';
 import { generateNextYutiraId } from '@/lib/yutiraIdGenerator';
 import { sendMail, h2, p, button, small } from '@/lib/mailer';
 import { PAYMENT_LINK } from '@/lib/data';
+import { getAppUrl } from '@/lib/appUrl';
 import { apiHandler } from '@/lib/apiHandler';
 
 export const GET = apiHandler(async (req) => {
@@ -13,7 +14,7 @@ export const GET = apiHandler(async (req) => {
   const token = searchParams.get('token');
 
   if (!token) {
-    return NextResponse.redirect(new URL('/login?verified=0', process.env.APP_URL));
+    return NextResponse.redirect(new URL('/login?verified=0', getAppUrl()));
   }
 
   await dbConnect();
@@ -25,7 +26,7 @@ export const GET = apiHandler(async (req) => {
   });
 
   if (!user) {
-    return NextResponse.redirect(new URL('/login?verified=0', process.env.APP_URL));
+    return NextResponse.redirect(new URL('/login?verified=0', getAppUrl()));
   }
 
   if (!user.emailVerified) {
@@ -39,7 +40,7 @@ export const GET = apiHandler(async (req) => {
 
     await user.save();
 
-    const baseUrl = process.env.APP_URL || 'https://yutira.psgtech.ac.in/';
+    const baseUrl = getAppUrl();
 
     const contentHtml =
       h2('Registration verified — your YUTIRA ID is ready') +
@@ -63,5 +64,5 @@ export const GET = apiHandler(async (req) => {
     }
   }
 
-  return NextResponse.redirect(new URL('/login?verified=1', process.env.APP_URL));
+  return NextResponse.redirect(new URL('/login?verified=1', getAppUrl()));
 });
