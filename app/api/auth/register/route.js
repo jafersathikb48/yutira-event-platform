@@ -6,26 +6,44 @@ import User from '@/models/User';
 import { makeToken, sha256 } from '@/lib/auth';
 import { sendMail, button, h2, p, small } from '@/lib/mailer';
 import { psgEmailSuffix, REGISTRATION_CLOSE_ISO } from '@/lib/data';
+import departments from '@/lib/departments';
+import years from '@/lib/years';
+import { apiHandler, httpError, readJson } from '@/lib/apiHandler';
+import {
+  isNonEmptyString,
+  isValidEmail,
+  isValidPhone,
+  isValidPassword,
+  MIN_PASSWORD_LENGTH,
+  MAX_PASSWORD_LENGTH
+} from '@/lib/validation';
 
-function jsonError(message, status = 400) {
-  return NextResponse.json({ error: message }, { status });
-}
-
-export async function POST(req) {
-  const now = Date.now();
-  if (now > new Date(REGISTRATION_CLOSE_ISO).getTime()) {
-    return jsonError('Registrations are closed (after 26 March 2026).', 403);
+export const POST = apiHandler(async (req) => {
+  if (Date.now() > new Date(REGISTRATION_CLOSE_ISO).getTime()) {
+    throw httpError(403, 'Registrations are closed (after 26 March 2026).');
   }
 
-  const body = await req.json();
-  const { name, email, phone, college, department, year, password, general, workshop } = body;
+  const body = await readJson(req);
+  const { name, email, phone, college, department, year, password } = body;
+  const general = body.general === true;
+  const workshop = body.workshop === true;
 
   if (!name || !email || !phone || !college || !department || !year || !password) {
-    return jsonError('Missing required fields');
+    throw httpError(400, 'Missing required fields');
   }
 
   if (!general && !workshop) {
-    return jsonError('Select at least one: General registration and/or Workshop');
+    throw httpError(400, 'Select at least one: General registration and/or Workshop');
+  }
+
+  if (!isNonEmptyString(name, 100)) throw httpError(400, 'Please enter a valid name');
+  if (!isValidEmail(email)) throw httpError(400, 'Please enter a valid email address');
+  if (!isValidPhone(phone)) throw httpError(400, 'Please enter a valid phone number');
+  if (!isNonEmptyString(college, 300)) throw httpError(400, 'Please enter a valid college name');
+  if (!departments.includes(department)) throw httpError(400, 'Invalid department');
+  if (!years.includes(year)) throw httpError(400, 'Invalid year');
+  if (!isValidPassword(password)) {
+    throw httpError(400, `Password must be ${MIN_PASSWORD_LENGTH}-${MAX_PASSWORD_LENGTH} characters long`);
   }
 
   const emailLower = String(email).toLowerCase().trim();
@@ -35,7 +53,7 @@ export async function POST(req) {
 
   const existing = await User.findOne({ email: emailLower });
   if (existing) {
-    return jsonError('Email already registered. Please login or reset password.', 409);
+    throw httpError(409, 'Email already registered. Please login or reset password.');
   }
 
   const passwordHash = await bcrypt.hash(password, 10);
@@ -44,21 +62,30 @@ export async function POST(req) {
   const tokenHash = sha256(token);
   const tokenExpires = new Date(Date.now() + 1000 * 60 * 60 * 24); // 24h
 
-  const user = await User.create({
-    name,
-    email: emailLower,
-    phone,
-    college,
-    department,
-    year,
-    isPSG,
-    passwordHash,
-    general: { selected: !!general },
-    workshop: { selected: !!workshop },
-    verificationTokenHash: tokenHash,
-    verificationTokenExpiresAt: tokenExpires,
-    emailVerified: false
-  });
+  let user;
+  try {
+    user = await User.create({
+      name: name.trim(),
+      email: emailLower,
+      phone: phone.trim(),
+      college: college.trim(),
+      department,
+      year,
+      isPSG,
+      passwordHash,
+      general: { selected: general },
+      workshop: { selected: workshop },
+      verificationTokenHash: tokenHash,
+      verificationTokenExpiresAt: tokenExpires,
+      emailVerified: false
+    });
+  } catch (err) {
+    // Two simultaneous requests can both pass the check above; the unique index decides.
+    if (err?.code === 11000) {
+      throw httpError(409, 'Email already registered. Please login or reset password.');
+    }
+    throw err;
+  }
 
   const baseUrl = process.env.APP_URL || 'https://yutira.psgtech.ac.in';
   const verifyUrl = `${baseUrl}/api/auth/verify?token=${token}`;
@@ -85,4 +112,4 @@ export async function POST(req) {
   }
 
   return NextResponse.json({ ok: true });
-}
+});
