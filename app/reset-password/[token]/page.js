@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import Section from '@/components/Section';
+import { MIN_PASSWORD_LENGTH, MAX_PASSWORD_LENGTH } from '@/lib/validation';
 
 export default function ResetPasswordPage({ params }) {
   const token = params.token;
@@ -53,7 +54,8 @@ export default function ResetPasswordPage({ params }) {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               required
-              minLength={6}
+              minLength={MIN_PASSWORD_LENGTH}
+              maxLength={MAX_PASSWORD_LENGTH}
             />
           </div>
 

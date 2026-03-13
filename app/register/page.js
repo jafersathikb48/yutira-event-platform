@@ -6,6 +6,7 @@ import colleges from '@/lib/colleges';
 import departments from '@/lib/departments';
 import years from '@/lib/years';
 import { fees, psgEmailSuffix, REGISTRATION_CLOSE_ISO } from '@/lib/data';
+import { MIN_PASSWORD_LENGTH, MAX_PASSWORD_LENGTH } from '@/lib/validation';
 
 function isClosed() {
   return Date.now() > new Date(REGISTRATION_CLOSE_ISO).getTime();
@@ -277,8 +278,12 @@ export default function RegisterPage() {
               value={form.password}
               onChange={(e) => setForm({ ...form, password: e.target.value })}
               required
-              minLength={6}
+              minLength={MIN_PASSWORD_LENGTH}
+              maxLength={MAX_PASSWORD_LENGTH}
             />
+            <div className="mt-1 text-xs text-white/60">
+              At least {MIN_PASSWORD_LENGTH} characters.
+            </div>
           </div>
 
           <div className="md:col-span-2">
