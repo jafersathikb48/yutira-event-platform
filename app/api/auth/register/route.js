@@ -4,7 +4,7 @@ import bcrypt from 'bcryptjs';
 import dbConnect from '@/lib/mongodb';
 import User from '@/models/User';
 import { makeToken, sha256 } from '@/lib/auth';
-import { sendMail, button, h2, p, small } from '@/lib/mailer';
+import { escapeHtml, sendMail, button, h2, p, small } from '@/lib/mailer';
 import { getAppUrl } from '@/lib/appUrl';
 import { psgEmailSuffix, REGISTRATION_CLOSE_ISO } from '@/lib/data';
 import departments from '@/lib/departments';
@@ -92,7 +92,7 @@ export const POST = apiHandler(async (req) => {
 
   const contentHtml =
     h2('Verify your email to complete registration') +
-    p(`Hi <b>${user.name}</b>,`) +
+    p(`Hi <b>${escapeHtml(user.name)}</b>,`) +
     p('Please verify your email to complete your Yutira 2026 registration. After verification, you will receive your YUTIRA ID and the payment link.') +
     button(verifyUrl, 'Verify Email') +
     small('This link expires in 24 hours.');

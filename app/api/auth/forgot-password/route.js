@@ -4,7 +4,7 @@ import dbConnect from '@/lib/mongodb';
 import User from '@/models/User';
 import { makeToken, sha256 } from '@/lib/auth';
 import { getAppUrl } from '@/lib/appUrl';
-import { sendMail, h2, p, button, small } from '@/lib/mailer';
+import { escapeHtml, sendMail, h2, p, button, small } from '@/lib/mailer';
 import { apiHandler, readJson } from '@/lib/apiHandler';
 
 export const POST = apiHandler(async (req) => {
@@ -28,7 +28,7 @@ export const POST = apiHandler(async (req) => {
 
   const contentHtml =
     h2('Reset your password') +
-    p(`Hi <b>${user.name}</b>,`) +
+    p(`Hi <b>${escapeHtml(user.name)}</b>,`) +
     p('Click the button below to reset your password. This link expires in 30 minutes.') +
     button(resetUrl, 'Reset password') +
     small('If you did not request this, you can ignore this email.');

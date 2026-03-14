@@ -4,7 +4,7 @@ import dbConnect from '@/lib/mongodb';
 import User from '@/models/User';
 import { sha256 } from '@/lib/auth';
 import { generateNextYutiraId } from '@/lib/yutiraIdGenerator';
-import { sendMail, h2, p, button, small } from '@/lib/mailer';
+import { escapeHtml, sendMail, h2, p, button, small } from '@/lib/mailer';
 import { PAYMENT_LINK } from '@/lib/data';
 import { getAppUrl } from '@/lib/appUrl';
 import { apiHandler } from '@/lib/apiHandler';
@@ -44,7 +44,7 @@ export const GET = apiHandler(async (req) => {
 
     const contentHtml =
       h2('Registration verified — your YUTIRA ID is ready') +
-      p(`Hi <b>${user.name}</b>,`) +
+      p(`Hi <b>${escapeHtml(user.name)}</b>,`) +
       p(`Your YUTIRA ID: <b>${user.yutiraId}</b>`) +
       p('Payment link (as per instructions):') +
       button(PAYMENT_LINK, 'Open Payment Link') +
