@@ -5,8 +5,25 @@ import User from '@/models/User';
 import { requireAdmin } from '@/lib/requireAuth';
 import { apiHandler } from '@/lib/apiHandler';
 
+// Never send credential or token hashes to the browser.
+const HIDDEN_FIELDS =
+  '-passwordHash -verificationTokenHash -verificationTokenExpiresAt -resetTokenHash -resetTokenExpiresAt';
+
+const FILTERS = {
+  general_pending: { 'general.paymentStatus': { $ne: 'paid' } },
+  workshop_pending: { 'workshop.paymentStatus': { $ne: 'paid' } },
+  day1_not_marked: { 'attendance.day1': { $ne: true } },
+  day2_not_marked: { 'attendance.day2': { $ne: true } },
+  all_users: {}
+};
+
 function escapeRegex(input) {
   return input.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
+function toInt(value, fallback) {
+  const n = parseInt(value, 10);
+  return Number.isFinite(n) ? n : fallback;
 }
 
 export const GET = apiHandler(async (req) => {
@@ -14,40 +31,22 @@ export const GET = apiHandler(async (req) => {
 
   const { searchParams } = new URL(req.url);
 
-  const q = (searchParams.get('q') || '').trim();
+  const q = (searchParams.get('q') || '').trim().slice(0, 100);
   const filter = (searchParams.get('filter') || '').trim();
 
-  const page = Math.max(1, parseInt(searchParams.get('page') || '1', 10));
-  const limitRaw = parseInt(searchParams.get('limit') || '50', 10);
-  const limit = Math.min(200, Math.max(10, limitRaw)); // safety cap
+  const page = Math.max(1, toInt(searchParams.get('page'), 1));
+  const limit = Math.min(200, Math.max(10, toInt(searchParams.get('limit'), 50))); // safety cap
   const skip = (page - 1) * limit;
+
+  // Nothing requested: return an empty page instead of listing everyone.
+  if (!q && !filter) {
+    return NextResponse.json({ results: [], page: 1, limit, total: 0, totalPages: 1 });
+  }
 
   await dbConnect();
 
-  // Filter conditions (used for quick buttons)
-  let extraFilter = {};
+  let mongoQuery = { ...(FILTERS[filter] || {}) };
 
-  if (filter === 'general_pending') {
-    extraFilter['general.paymentStatus'] = { $ne: 'paid' };
-  } else if (filter === 'workshop_pending') {
-    extraFilter['workshop.paymentStatus'] = { $ne: 'paid' };
-  } else if (filter === 'day1_not_marked') {
-    extraFilter['attendance.day1'] = false;
-  } else if (filter === 'day2_not_marked') {
-    extraFilter['attendance.day2'] = false;
-  } else if (filter === 'all_users') {
-    // no extraFilter, list all users with pagination
-    extraFilter = {};
-  }
-
-  // If no query and no filter => original behavior
-  if (!q && !filter) {
-    return NextResponse.json({ results: [], page: 1, limit, total: 0 });
-  }
-
-  let mongoQuery = { ...extraFilter };
-
-  // Normal search query applies on top (if q provided)
   if (q) {
     const regex = new RegExp(escapeRegex(q), 'i');
     mongoQuery = {
@@ -59,6 +58,7 @@ export const GET = apiHandler(async (req) => {
   const total = await User.countDocuments(mongoQuery);
 
   const results = await User.find(mongoQuery)
+    .select(HIDDEN_FIELDS)
     .sort({ createdAt: -1 })
     .skip(skip)
     .limit(limit)
