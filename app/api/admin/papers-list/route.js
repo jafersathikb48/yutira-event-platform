@@ -8,10 +8,8 @@ export const GET = apiHandler(async () => {
   requireAdmin();
   await dbConnect();
 
-  // Works with either createdAt or submittedAt (whichever exists)
-  const papers = await PaperSubmission.find({})
-    .sort({ createdAt: -1, submittedAt: -1 })
-    .lean();
+  // The schema maps createdAt to submittedAt, so sort on that field.
+  const papers = await PaperSubmission.find({}).sort({ submittedAt: -1 }).lean();
 
   return NextResponse.json({ papers });
 });
