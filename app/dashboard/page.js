@@ -216,6 +216,7 @@ export default function DashboardPage() {
                   <div className="md:col-span-2">
                     <label className="text-sm text-white/80">Abstract PDF URL</label>
                     <input
+                      type="url"
                       className="mt-2 w-full px-3 py-3 rounded-xl bg-white/5 border border-white/15"
                       placeholder="Upload PDF in Google Drive and paste the share link"
                       value={paperForm.pdfUrl}
