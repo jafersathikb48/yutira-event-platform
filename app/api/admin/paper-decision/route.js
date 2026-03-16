@@ -9,7 +9,7 @@ export const POST = apiHandler(async (req) => {
   requireAdmin();
   const { yutiraId, status, remarks } = await readJson(req);
 
-  if (!yutiraId || !['submitted', 'accepted', 'rejected'].includes(status)) {
+  if (typeof yutiraId !== 'string' || !yutiraId || !['submitted', 'accepted', 'rejected'].includes(status)) {
     return NextResponse.json({ error: 'Invalid request' }, { status: 400 });
   }
 
@@ -17,7 +17,7 @@ export const POST = apiHandler(async (req) => {
 
   const paper = await PaperSubmission.findOneAndUpdate(
     { yutiraId },
-    { $set: { status, remarks: remarks || '' } },
+    { $set: { status, remarks: String(remarks || '').trim().slice(0, 1000) } },
     { new: true }
   );
 
