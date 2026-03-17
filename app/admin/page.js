@@ -171,6 +171,21 @@ export default function AdminPage() {
         </div>
       )}
 
+      <div className="flex flex-wrap gap-2 mb-4">
+        <a
+          href="/api/admin/export"
+          className="px-3 py-1 rounded-lg text-xs border bg-white/5 border-white/20 hover:bg-white/10"
+        >
+          Download CSV
+        </a>
+        <a
+          href="/api/admin/export-excel"
+          className="px-3 py-1 rounded-lg text-xs border bg-white/5 border-white/20 hover:bg-white/10"
+        >
+          Download Excel
+        </a>
+      </div>
+
       <div className="card p-6">
         {/* Quick Filters */}
         <div className="flex flex-wrap gap-2">
