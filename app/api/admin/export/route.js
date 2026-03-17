@@ -5,6 +5,7 @@ import dbConnect from '@/lib/mongodb';
 import User from '@/models/User';
 import PaperSubmission from '@/models/PaperSubmission';
 import { requireAdmin } from '@/lib/requireAuth';
+import { sanitizeRecord } from '@/lib/exportSanitize';
 import { apiHandler } from '@/lib/apiHandler';
 
 export const GET = apiHandler(async () => {
@@ -17,7 +18,7 @@ export const GET = apiHandler(async () => {
 
   const records = users.map(u => {
     const paper = paperById.get(u.yutiraId);
-    return {
+    return sanitizeRecord({
       yutiraId: u.yutiraId,
       name: u.name,
       email: u.email,
@@ -36,7 +37,7 @@ export const GET = apiHandler(async () => {
       paperStatus: paper?.status || '',
       paperPdfUrl: paper?.pdfUrl || '',
       createdAt: u.createdAt
-    };
+    });
   });
 
   const csv = stringify(records, { header: true });
