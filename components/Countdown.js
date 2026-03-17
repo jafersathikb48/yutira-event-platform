@@ -8,21 +8,20 @@ function pad(n) {
 
 export default function Countdown({ targetISO }) {
   const target = useMemo(() => new Date(targetISO).getTime(), [targetISO]);
-  const [now, setNow] = useState(() => Date.now());
+  // Start empty so the server and client render the same markup, then
+  // fill in the real time after mount to avoid a hydration mismatch.
+  const [now, setNow] = useState(null);
 
   useEffect(() => {
+    setNow(Date.now());
     const t = setInterval(() => setNow(Date.now()), 1000);
     return () => clearInterval(t);
   }, []);
 
-  const diff = Math.max(0, target - now);
-  const totalSeconds = Math.floor(diff / 1000);
-  const days = Math.floor(totalSeconds / (3600 * 24));
-  const hours = Math.floor((totalSeconds % (3600 * 24)) / 3600);
-  const minutes = Math.floor((totalSeconds % 3600) / 60);
-  const seconds = totalSeconds % 60;
+  const ready = now !== null;
+  const diff = ready ? Math.max(0, target - now) : 0;
 
-  if (diff === 0) {
+  if (ready && diff === 0) {
     return (
       <div className="text-center">
         <div className="inline-flex items-center gap-2 px-4 py-2 rounded-2xl bg-white/10 border border-white/15">
@@ -34,11 +33,17 @@ export default function Countdown({ targetISO }) {
     );
   }
 
+  const totalSeconds = Math.floor(diff / 1000);
+  const days = Math.floor(totalSeconds / (3600 * 24));
+  const hours = Math.floor((totalSeconds % (3600 * 24)) / 3600);
+  const minutes = Math.floor((totalSeconds % 3600) / 60);
+  const seconds = totalSeconds % 60;
+
   const items = [
-    { label: 'Days', value: String(days) },
-    { label: 'Hours', value: pad(hours) },
-    { label: 'Mins', value: pad(minutes) },
-    { label: 'Secs', value: pad(seconds) },
+    { label: 'Days', value: ready ? String(days) : '--' },
+    { label: 'Hours', value: ready ? pad(hours) : '--' },
+    { label: 'Mins', value: ready ? pad(minutes) : '--' },
+    { label: 'Secs', value: ready ? pad(seconds) : '--' },
   ];
 
   return (
