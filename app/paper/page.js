@@ -3,6 +3,11 @@ import { paperPresentation } from '@/lib/data';
 
 export const metadata = { title: 'Paper Presentation | Yutira 2026' };
 
+// Shown in IST as DD.MM.YYYY, derived from the deadline the API enforces.
+const deadline = new Date(paperPresentation.deadlineISO)
+  .toLocaleDateString('en-GB', { day: '2-digit', month: '2-digit', year: 'numeric', timeZone: 'Asia/Kolkata' })
+  .replaceAll('/', '.');
+
 export default function PaperPage() {
   return (
     <Section title="Paper Presentation" subtitle="Submit your abstract PDF and track the status in your dashboard.">
@@ -22,7 +27,7 @@ export default function PaperPage() {
             <div className="font-semibold mb-2">Submission</div>
             <div className="text-sm text-white/80 leading-7">
               Submit your abstract as a PDF from your <a className="link" href="/dashboard">dashboard</a>.
-              <div className="mt-2">Deadline: <span className="text-white">22.03.2026</span></div>
+              <div className="mt-2">Deadline: <span className="text-white">{deadline}</span></div>
             </div>
           </div>
         </div>

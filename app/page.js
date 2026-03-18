@@ -52,7 +52,7 @@ export default function HomePage() {
           <div className="card p-5">
             <div className="font-semibold">Day 1 (27.03.2026)</div>
             <ul className="mt-3 space-y-2 text-sm text-white/75">
-              <li>• Inauguration — 09:00 AM - 10:00 PM</li>
+              <li>• Inauguration — 09:00 AM - 10:00 AM</li>
               <li>• Survey Smarts — 10:00 AM - 12:00 PM</li>
               <li>• Build Bound Challenge — 01:00 PM - 04:00 PM</li>
               <li>• Paper Presentation — 10:00 AM - 04:00 PM</li>
