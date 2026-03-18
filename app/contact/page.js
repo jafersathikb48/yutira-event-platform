@@ -9,7 +9,7 @@ export default function ContactPage() {
         <div className="card p-6">
           <div className="font-semibold">Instagram</div>
           <div className="mt-2 text-sm text-white/80">
-            <a className="link" href="https://www.instagram.com/cea_ici_psgtech/" target="_blank">
+            <a className="link" href="https://www.instagram.com/cea_ici_psgtech/" target="_blank" rel="noreferrer">
               https://www.instagram.com/cea_ici_psgtech/
             </a>
           </div>

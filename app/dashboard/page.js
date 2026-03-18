@@ -129,7 +129,7 @@ export default function DashboardPage() {
             </div>
 
             <div className="mt-3 text-xs text-white/60">
-              Payment link: <a className="link break-all" href={PAYMENT_LINK} target="_blank">{PAYMENT_LINK}</a>
+              Payment link: <a className="link break-all" href={PAYMENT_LINK} target="_blank" rel="noreferrer">{PAYMENT_LINK}</a>
             </div>
           </div>
 
@@ -142,7 +142,7 @@ export default function DashboardPage() {
                 <div><span className="text-white/90">Status:</span> {paper.status}</div>
                 {paper.remarks ? <div><span className="text-white/90">Remarks:</span> {paper.remarks}</div> : null}
                 <div className="mt-2">
-                  <a className="link" href={paper.pdfUrl} target="_blank">View uploaded PDF</a>
+                  <a className="link" href={paper.pdfUrl} target="_blank" rel="noreferrer">View uploaded PDF</a>
                 </div>
               </div>
             ) : (
@@ -209,7 +209,7 @@ export default function DashboardPage() {
                     <div className="card p-5">
                       <div className="font-semibold">Sample abstract</div>
                       <div className="mt-2 text-sm text-white/80">
-                      <a className="link" href="/docs/Sample abstract.pdf" target="_blank">Open PDF</a>
+                      <a className="link" href="/docs/sample-abstract.pdf" target="_blank" rel="noreferrer">Open PDF</a>
                       </div>
                       </div>
 
