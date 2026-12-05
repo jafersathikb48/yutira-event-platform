@@ -42,20 +42,9 @@ Participants register with email verification, receive a sequential YUTIRA ID, f
 | **Abstract review** | Accept or reject abstracts with remarks. |
 | **Data export** | Download registrations (joined with paper submissions) as CSV or Excel. |
 
-<!--
-SCREENSHOTS: add your own images to docs/images/, then remove the comment markers
-around this block. Use test accounts only; do not show real participant data.
-
 ## Screenshots
 
-| Home page | Participant dashboard |
-|---|---|
-| <img src="docs/images/home.png" alt="Yutira 2026 home page with countdown"> | <img src="docs/images/dashboard.png" alt="Participant dashboard with YUTIRA ID, payment status and abstract submission"> |
-
-| Registration | Admin dashboard |
-|---|---|
-| <img src="docs/images/register.png" alt="Registration form with fee preview"> | <img src="docs/images/admin.png" alt="Admin dashboard with participant search and payment controls"> |
--->
+<img src="docs/images/home.png" alt="Yutira 2026 home page with countdown">
 
 ## Tech Stack
 
