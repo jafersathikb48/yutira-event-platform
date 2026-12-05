@@ -59,7 +59,7 @@ around this block. Use test accounts only; do not show real participant data.
 
 ## Tech Stack
 
-| Area | Technology |
+| Area | Tools |
 |---|---|
 | Framework | Next.js 14 (App Router, route handlers) |
 | UI | React 18, Tailwind CSS 3 |
