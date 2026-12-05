@@ -140,7 +140,7 @@ npm start        # serve the production build
 
 ## Usage
 
-1. Open `/register`, submit the form and verify the email link. With `EMAIL_ENABLED=false` the link is printed in the server console.
+1. Registration closed on 26 March 2026. To try it locally, first set a future `REGISTRATION_CLOSE_ISO` in `lib/data.js`. Then open `/register`, submit the form and verify the email link. With `EMAIL_ENABLED=false` the link is printed in the server console.
 2. Log in at `/login` to see the YUTIRA ID, payment status and abstract submission.
 3. Log in with the admin credentials to be redirected to `/admin`, where payments, attendance and abstract decisions are managed and the CSV or Excel export can be downloaded.
 
