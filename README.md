@@ -18,6 +18,8 @@
 
 Participants register with email verification, receive a sequential YUTIRA ID, follow payment instructions and submit paper abstracts. Organisers use an admin dashboard to confirm payments, mark attendance, review abstracts and export data.
 
+It ran Yutira 2026 with **242 registrations** and **28 paper submissions**.
+
 ## Features
 
 ### Participants
@@ -45,6 +47,10 @@ Participants register with email verification, receive a sequential YUTIRA ID, f
 ## Screenshots
 
 <img src="docs/images/home.png" alt="Yutira 2026 home page with countdown">
+
+Admin dashboard during Yutira 2026 (242 registrations, 28 paper submissions):
+
+<img src="docs/images/admin-stats.png" alt="Admin dashboard showing 242 total registrations, 142 general paid, 61 workshop paid and 28 paper submissions">
 
 ## Tech Stack
 
