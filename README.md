@@ -8,7 +8,7 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow?style=flat-square)](LICENSE) ![Next.js](https://img.shields.io/badge/Next.js-14-000000?style=flat-square&logo=nextdotjs&logoColor=white) ![React](https://img.shields.io/badge/React-18-61DAFB?style=flat-square&logo=react&logoColor=black) ![MongoDB](https://img.shields.io/badge/MongoDB-Mongoose%208-47A248?style=flat-square&logo=mongodb&logoColor=white) ![Tailwind CSS](https://img.shields.io/badge/Tailwind%20CSS-3-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white)
 
-[Overview](#overview) · [Features](#features) · [Architecture](#architecture) · [Getting Started](#getting-started) · [Usage](#usage)
+[Overview](#overview) · [Features](#features) · [Architecture](#architecture) · [Getting Started](#getting-started) · [Usage](#usage) · [Limitations](#limitations)
 
 </div>
 
@@ -143,6 +143,12 @@ npm start        # serve the production build
 1. Registration closed on 26 March 2026. To try it locally, first set a future `REGISTRATION_CLOSE_ISO` in `lib/data.js`. Then open `/register`, submit the form and verify the email link. With `EMAIL_ENABLED=false` the link is printed in the server console.
 2. Log in at `/login` to see the YUTIRA ID, payment status and abstract submission.
 3. Log in with the admin credentials to be redirected to `/admin`, where payments, attendance and abstract decisions are managed and the CSV or Excel export can be downloaded.
+
+## Limitations
+
+- Built for Yutira 2026: registration closed on 26 March 2026 and abstract submission on 22 March 2026.
+- Payments are confirmed manually by the admin.
+- There is a single admin account.
 
 ## License
 
