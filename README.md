@@ -70,6 +70,8 @@ around this block. Use test accounts only; do not show real participant data.
 
 ## Architecture
 
+### Project Structure
+
 ```text
 app/
   api/
