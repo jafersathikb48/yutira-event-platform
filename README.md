@@ -1,28 +1,63 @@
+<div align="center">
+
+<img src="public/yutira-logo.jpeg" alt="Yutira 2026 logo" width="280">
+
 # Yutira Event Platform
 
-Registration and event-management web application for **Yutira 2026**, the national technical symposium of the Department of Civil Engineering, PSG College of Technology (27 and 28 March 2026).
+**Registration and event-management web app built for Yutira 2026, the national technical symposium of the Department of Civil Engineering, PSG College of Technology (27 and 28 March 2026).**
+
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow?style=flat-square)](LICENSE) ![Next.js](https://img.shields.io/badge/Next.js-14-000000?style=flat-square&logo=nextdotjs&logoColor=white) ![React](https://img.shields.io/badge/React-18-61DAFB?style=flat-square&logo=react&logoColor=black) ![MongoDB](https://img.shields.io/badge/MongoDB-Mongoose%208-47A248?style=flat-square&logo=mongodb&logoColor=white) ![Tailwind CSS](https://img.shields.io/badge/Tailwind%20CSS-3-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white)
+
+[Overview](#overview) · [Features](#features) · [Architecture](#architecture) · [Getting Started](#getting-started) · [Usage](#usage)
+
+</div>
+
+---
+
+## Overview
 
 Participants register with email verification, receive a sequential YUTIRA ID, follow payment instructions and submit paper abstracts. Organisers use an admin dashboard to confirm payments, mark attendance, review abstracts and export data.
 
 ## Features
 
-**Participants**
-- Registration with name, college (searchable list or manual entry), branch, year, and General and/or Workshop selection, with a fee preview (PSG email addresses get the PSG rate).
-- Email verification, after which a YUTIRA ID (for example `YUTIRA0001`) is assigned and emailed together with the payment link.
-- Login with a signed, HTTP-only cookie; password reset by emailed link (valid for 30 minutes).
-- Dashboard with payment status, attendance (day 1 / day 2) and abstract submission.
-- Paper presentation: submit an abstract as a link to a PDF (for example a Google Drive share link) until the deadline and track the review status and remarks.
-- Public pages for events, workshop, paper presentation, sponsors, about, FAQ and contact, plus a countdown on the home page.
+### Participants
 
-**Organisers (admin)**
-- Single admin account configured through environment variables.
-- Overview counts: registrations, general and workshop payments confirmed, paper submissions.
-- Participant search by YUTIRA ID, name, email or phone with quick filters (general or workshop payment pending, attendance not marked) and pagination.
-- Mark general and workshop payments as paid or pending (payments are confirmed manually) and mark attendance per day.
-- Accept or reject abstracts with remarks.
-- Download registrations (joined with paper submissions) as CSV or Excel.
+| Capability | Details |
+|---|---|
+| **Registration** | Name, college (searchable list or manual entry), branch, year, and General and/or Workshop selection, with a fee preview (PSG email addresses get the PSG rate). |
+| **Email verification and ID** | After verification a YUTIRA ID (for example `YUTIRA0001`) is assigned and emailed together with the payment link. |
+| **Secure login** | Signed, HTTP-only cookie; password reset by emailed link (valid for 30 minutes). |
+| **Dashboard** | Payment status, attendance (day 1 and day 2) and abstract submission. |
+| **Paper presentation** | Submit an abstract as a link to a PDF (for example a Google Drive share link) until the deadline and track the review status and remarks. |
+| **Public pages** | Events, workshop, paper presentation, sponsors, about, FAQ and contact, plus a countdown on the home page. |
 
-## Technology Stack
+### Organisers (Admin)
+
+| Capability | Details |
+|---|---|
+| **Admin account** | A single admin account configured through environment variables. |
+| **Overview** | Counts of registrations, general and workshop payments confirmed, and paper submissions. |
+| **Participant search** | Search by YUTIRA ID, name, email or phone, with quick filters (general or workshop payment pending, attendance not marked) and pagination. |
+| **Payments and attendance** | Mark general and workshop payments as paid or pending (payments are confirmed manually) and mark attendance per day. |
+| **Abstract review** | Accept or reject abstracts with remarks. |
+| **Data export** | Download registrations (joined with paper submissions) as CSV or Excel. |
+
+<!--
+SCREENSHOTS: add your own images to docs/images/, then remove the comment markers
+around this block. Use test accounts only; do not show real participant data.
+
+## Screenshots
+
+| Home page | Participant dashboard |
+|---|---|
+| <img src="docs/images/home.png" alt="Yutira 2026 home page with countdown"> | <img src="docs/images/dashboard.png" alt="Participant dashboard with YUTIRA ID, payment status and abstract submission"> |
+
+| Registration | Admin dashboard |
+|---|---|
+| <img src="docs/images/register.png" alt="Registration form with fee preview"> | <img src="docs/images/admin.png" alt="Admin dashboard with participant search and payment controls"> |
+-->
+
+## Tech Stack
 
 | Area | Technology |
 |---|---|
@@ -58,15 +93,17 @@ models/        User, PaperSubmission, Counter
 public/        logos, sponsor images, PDF documents
 ```
 
-Notes on how it works:
+### How It Works
+
 - YUTIRA IDs come from an atomic counter document in MongoDB, seeded from the highest existing ID, so simultaneous verifications receive different numbers.
 - Verification and reset tokens are random values; only their SHA-256 hashes are stored.
-- Admin API routes require an admin token and return 401/403 otherwise.
+- Admin API routes require an admin token and return 401 or 403 otherwise.
 - Event content, fees, the payment link, the registration close time (26 March 2026) and the abstract deadline (22 March 2026) are defined in `lib/data.js`.
 
 ## Getting Started
 
 ### Prerequisites
+
 - Node.js 18.17 or newer and npm
 - A MongoDB database (local or hosted)
 - SMTP credentials if you want to send real emails
@@ -109,8 +146,8 @@ npm start        # serve the production build
 
 ## License
 
-Released under the [MIT License](LICENSE).
+Released under the [MIT License](LICENSE). The Yutira and PSG College of Technology logos, sponsor images and documents in `public/` belong to their respective owners and are not covered by the MIT License.
 
 ## Author
 
-Jafer Sathik B - [github.com/jafersathikb48](https://github.com/jafersathikb48)
+**Jafer Sathik B** · [@jafersathikb48](https://github.com/jafersathikb48)
