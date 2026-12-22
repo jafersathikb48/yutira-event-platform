@@ -1,4 +1,5 @@
 import Image from 'next/image';
+import Link from 'next/link';
 import Countdown from '@/components/Countdown';
 import Section from '@/components/Section';
 import { EVENT_COUNTDOWN_TARGET_ISO } from '@/lib/data';
@@ -32,12 +33,12 @@ export default function HomePage() {
                 BUILDING REALITIES
               </div>
               <div className="mt-4 flex flex-wrap gap-3 justify-center md:justify-start">
-                <a href="/register" className="px-4 py-3 rounded-2xl bg-white text-black font-semibold">
+                <Link href="/register" className="px-4 py-3 rounded-2xl bg-white text-black font-semibold">
                   Register Now
-                </a>
-                <a href="/events" className="px-4 py-3 rounded-2xl border border-white/20 hover:bg-white/10">
+                </Link>
+                <Link href="/events" className="px-4 py-3 rounded-2xl border border-white/20 hover:bg-white/10">
                   View Events
-                </a>
+                </Link>
               </div>
               <div className="mt-3 text-sm text-white/70">
                 National level technical symposium by the Department of Civil Engineering, <br/>PSG College of Technology.

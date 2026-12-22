@@ -2,7 +2,7 @@ import mongoose from 'mongoose';
 
 const PaperSubmissionSchema = new mongoose.Schema(
   {
-    yutiraId: { type: String, required: true }, // removed index:true (duplicate)
+    yutiraId: { type: String, required: true },
     userEmail: { type: String, required: true },
     userName: { type: String, required: true },
 
@@ -19,7 +19,7 @@ const PaperSubmissionSchema = new mongoose.Schema(
   { timestamps: { createdAt: 'submittedAt', updatedAt: 'updatedAt' } }
 );
 
-// keep single index definition here
+// One submission per participant.
 PaperSubmissionSchema.index({ yutiraId: 1 }, { unique: true });
 
 export default mongoose.models.PaperSubmission ||

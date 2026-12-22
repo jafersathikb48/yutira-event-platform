@@ -7,7 +7,7 @@ import { apiHandler, httpError, readJson } from '@/lib/apiHandler';
 import { isValidObjectId } from '@/lib/validation';
 
 export const POST = apiHandler(async (req) => {
-  requireAdmin();
+  await requireAdmin();
   const { userId, day, value } = await readJson(req);
   if (!isValidObjectId(userId) || !['day1', 'day2'].includes(day)) {
     return NextResponse.json({ error: 'Invalid request' }, { status: 400 });

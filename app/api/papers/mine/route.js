@@ -3,11 +3,11 @@ import { NextResponse } from 'next/server';
 import dbConnect from '@/lib/mongodb';
 import PaperSubmission from '@/models/PaperSubmission';
 import User from '@/models/User';
-import { requireAuth } from '@/lib/requireAuth';
+import { requireParticipant } from '@/lib/requireAuth';
 import { apiHandler } from '@/lib/apiHandler';
 
 export const GET = apiHandler(async () => {
-  const payload = requireAuth();
+  const payload = await requireParticipant();
 
   await dbConnect();
 

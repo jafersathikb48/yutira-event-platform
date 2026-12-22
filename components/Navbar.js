@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import Image from 'next/image';
-import { usePathname } from 'next/navigation';
+import { usePathname, useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
 
 const links = [
@@ -18,15 +18,16 @@ const links = [
 
 export default function Navbar() {
   const pathname = usePathname();
-  const [open, setOpen] = useState(false);
+  const router = useRouter();
+  // The mobile menu remembers the page it was opened on, so it closes by
+  // itself when the route changes.
+  const [openOn, setOpenOn] = useState(null);
+  const open = openOn === pathname;
 
-  // NEW: logged-in user info
+  // Logged-in user, used to show Dashboard/Admin and Logout
   const [me, setMe] = useState(null);
 
-  // close menu on route change
-  useEffect(() => setOpen(false), [pathname]);
-
-  // NEW: fetch login state
+  // Refresh the login state on every route change
   useEffect(() => {
     (async () => {
       try {
@@ -40,10 +41,11 @@ export default function Navbar() {
     })();
   }, [pathname]);
 
-  // NEW: logout
   async function logout() {
     await fetch('/api/auth/logout', { method: 'POST' });
-    window.location.href = '/';
+    setMe(null);
+    router.push('/');
+    router.refresh();
   }
 
   const isAdmin = me?.role === 'admin';
@@ -89,7 +91,7 @@ export default function Navbar() {
           <button
             type="button"
             className="md:hidden px-3 py-2 rounded-xl border border-white/20 hover:bg-white/10 text-sm"
-            onClick={() => setOpen((v) => !v)}
+            onClick={() => setOpenOn(open ? null : pathname)}
             aria-expanded={open}
             aria-label="Toggle menu"
           >

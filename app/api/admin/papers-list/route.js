@@ -5,7 +5,7 @@ import { requireAdmin } from '@/lib/requireAuth';
 import { apiHandler } from '@/lib/apiHandler';
 
 export const GET = apiHandler(async () => {
-  requireAdmin();
+  await requireAdmin();
   await dbConnect();
 
   // The schema maps createdAt to submittedAt, so sort on that field.

@@ -6,12 +6,15 @@ import dbConnect from '@/lib/mongodb';
 import User from '@/models/User';
 import { signJwt, getAuthCookieOptions, safeEqual } from '@/lib/auth';
 import { apiHandler, readJson } from '@/lib/apiHandler';
+import { enforceRateLimit, RATE_LIMITS } from '@/lib/rateLimit';
+import { AUTH_COOKIE } from '@/lib/requireAuth';
 
 function jsonError(message, status = 400) {
   return NextResponse.json({ error: message }, { status });
 }
 
 export const POST = apiHandler(async (req) => {
+  enforceRateLimit(req, 'login', RATE_LIMITS.login);
   const { email, password } = await readJson(req);
   if (!email || !password) return jsonError('Email and password are required');
   if (typeof email !== 'string' || typeof password !== 'string') {
@@ -29,7 +32,7 @@ export const POST = apiHandler(async (req) => {
     if (!safeEqual(password, adminPassword)) return jsonError('Invalid credentials', 401);
 
     const token = signJwt({ sub: adminEmail, role: 'admin' }, '12h');
-    cookies().set('yutira_token', token, getAuthCookieOptions());
+    (await cookies()).set(AUTH_COOKIE, token, getAuthCookieOptions());
     return NextResponse.json({ ok: true, role: 'admin' });
   }
 
@@ -43,7 +46,7 @@ export const POST = apiHandler(async (req) => {
   if (!ok) return jsonError('Invalid credentials', 401);
 
   const token = signJwt({ sub: user._id.toString(), role: 'user' }, '7d');
-  cookies().set('yutira_token', token, getAuthCookieOptions());
+  (await cookies()).set(AUTH_COOKIE, token, getAuthCookieOptions());
 
   return NextResponse.json({ ok: true, role: 'user' });
 });

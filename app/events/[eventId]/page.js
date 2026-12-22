@@ -1,8 +1,9 @@
 import Section from '@/components/Section';
-import { events } from '@/lib/data';
+import { CONTACT_EMAIL, events } from '@/lib/data';
 
-export default function EventDetailPage({ params }) {
-  const event = events.find(e => e.eventId === params.eventId);
+export default async function EventDetailPage({ params }) {
+  const { eventId } = await params;
+  const event = events.find(e => e.eventId === eventId);
 
   if (!event) {
     return (
@@ -63,6 +64,7 @@ export default function EventDetailPage({ params }) {
             <div className="mt-2 text-sm text-white/80">
               <div>{event.contact_name_1} — {event.contact_mobile_1}</div>
               <div>{event.contact_name_2} — {event.contact_mobile_2}</div>
+              <div className="mt-2">Email: <a className="link" href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></div>
             </div>
           </div>
 

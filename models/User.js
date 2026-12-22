@@ -19,9 +19,9 @@ const AttendanceSchema = new mongoose.Schema(
 
 const UserSchema = new mongoose.Schema(
   {
-    yutiraId: { type: String, unique: true, sparse: true, index: true },
+    yutiraId: { type: String, unique: true, sparse: true },
     name: { type: String, required: true },
-    email: { type: String, required: true, unique: true, index: true },
+    email: { type: String, required: true, unique: true },
     phone: { type: String, required: true, index: true },
     college: { type: String, required: true },
     department: { type: String, required: true },

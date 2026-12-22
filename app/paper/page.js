@@ -48,7 +48,10 @@ export default function PaperPage() {
             <div className="mt-2 text-sm text-white/80">
               <div>{paperPresentation.contact1[0]} — {paperPresentation.contact1[1]}</div>
               <div>{paperPresentation.contact2[0]} — {paperPresentation.contact2[1]}</div>
-              <div className="mt-2">Email: {paperPresentation.eventMail}</div>
+              <div className="mt-2">
+                Email:{' '}
+                <a className="link" href={`mailto:${paperPresentation.eventMail}`}>{paperPresentation.eventMail}</a>
+              </div>
             </div>
           </div>
 

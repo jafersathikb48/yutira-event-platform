@@ -6,7 +6,7 @@ import { requireAdmin } from '@/lib/requireAuth';
 import { apiHandler } from '@/lib/apiHandler';
 
 export const GET = apiHandler(async () => {
-  requireAdmin();
+  await requireAdmin();
   await dbConnect();
 
   const [totalUsers, generalPaid, workshopPaid, totalPapers] = await Promise.all([

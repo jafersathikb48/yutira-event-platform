@@ -6,8 +6,10 @@ import User from '@/models/User';
 import { sha256 } from '@/lib/auth';
 import { isValidPassword, MIN_PASSWORD_LENGTH, MAX_PASSWORD_LENGTH } from '@/lib/validation';
 import { apiHandler, readJson } from '@/lib/apiHandler';
+import { enforceRateLimit, RATE_LIMITS } from '@/lib/rateLimit';
 
 export const POST = apiHandler(async (req) => {
+  enforceRateLimit(req, 'resetPassword', RATE_LIMITS.resetPassword);
   const { token, password } = await readJson(req);
   if (!token || !password) return NextResponse.json({ error: 'Missing token or password' }, { status: 400 });
   if (typeof token !== 'string') return NextResponse.json({ error: 'Invalid token' }, { status: 400 });

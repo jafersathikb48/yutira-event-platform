@@ -10,8 +10,9 @@ const HIDDEN_FIELDS =
   '-passwordHash -verificationTokenHash -verificationTokenExpiresAt -resetTokenHash -resetTokenExpiresAt';
 
 const FILTERS = {
-  general_pending: { 'general.paymentStatus': { $ne: 'paid' } },
-  workshop_pending: { 'workshop.paymentStatus': { $ne: 'paid' } },
+  // Pending means the participant chose the option but has not been marked paid.
+  general_pending: { 'general.selected': true, 'general.paymentStatus': { $ne: 'paid' } },
+  workshop_pending: { 'workshop.selected': true, 'workshop.paymentStatus': { $ne: 'paid' } },
   day1_not_marked: { 'attendance.day1': { $ne: true } },
   day2_not_marked: { 'attendance.day2': { $ne: true } },
   all_users: {}
@@ -27,7 +28,7 @@ function toInt(value, fallback) {
 }
 
 export const GET = apiHandler(async (req) => {
-  requireAdmin();
+  await requireAdmin();
 
   const { searchParams } = new URL(req.url);
 

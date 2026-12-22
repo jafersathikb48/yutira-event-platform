@@ -1,10 +1,31 @@
 'use client';
 
 import { useEffect, useMemo, useState } from 'react';
+import { useRouter } from 'next/navigation';
 import Section from '@/components/Section';
 import { externalParticipantNotice, fees, PAYMENT_LINK, psgEmailSuffix } from '@/lib/data';
 
+// Shows the payment state, or that the option was not chosen at registration.
+function PaymentBadge({ payment }) {
+  if (!payment?.selected) {
+    return (
+      <div className="shrink-0 self-start sm:self-auto px-3 py-1 rounded-xl border border-white/15 bg-white/5 text-white/60">
+        not selected
+      </div>
+    );
+  }
+  const paid = payment.paymentStatus === 'paid';
+  return (
+    <div
+      className={`shrink-0 self-start sm:self-auto px-3 py-1 rounded-xl border ${paid ? 'border-green-400/30 bg-green-500/15 text-green-100' : 'border-yellow-300/30 bg-yellow-500/15 text-yellow-100'}`}
+    >
+      {payment.paymentStatus}
+    </div>
+  );
+}
+
 export default function DashboardPage() {
+  const router = useRouter();
   const [me, setMe] = useState(null);
   const [loading, setLoading] = useState(true);
   const [err, setErr] = useState('');
@@ -42,7 +63,7 @@ export default function DashboardPage() {
 
   async function logout() {
     await fetch('/api/auth/logout', { method: 'POST' });
-    window.location.href = '/login';
+    router.push('/login');
   }
 
   async function submitPaper(e) {
@@ -112,9 +133,7 @@ export default function DashboardPage() {
                   <div className="text-white/90 font-semibold">General Registration</div>
                   <div className="text-white/70">Fee: ₹{generalFee}</div>
                 </div>
-                <div className={`shrink-0 self-start sm:self-auto px-3 py-1 rounded-xl border ${me.general.paymentStatus === 'paid' ? 'border-green-400/30 bg-green-500/15 text-green-100' : 'border-yellow-300/30 bg-yellow-500/15 text-yellow-100'}`}>
-                  {me.general.paymentStatus}
-                </div>
+                <PaymentBadge payment={me.general} />
               </div>
 
               <div className="flex items-center justify-between gap-3">
@@ -122,9 +141,7 @@ export default function DashboardPage() {
                   <div className="text-white/90 font-semibold">Workshop</div>
                   <div className="text-white/70">Fee: ₹{fees.workshop}</div>
                 </div>
-                <div className={`shrink-0 self-start sm:self-auto px-3 py-1 rounded-xl border ${me.workshop.paymentStatus === 'paid' ? 'border-green-400/30 bg-green-500/15 text-green-100' : 'border-yellow-300/30 bg-yellow-500/15 text-yellow-100'}`}>
-                  {me.workshop.paymentStatus}
-                </div>
+                <PaymentBadge payment={me.workshop} />
               </div>
             </div>
 
@@ -224,7 +241,7 @@ export default function DashboardPage() {
                       required
                     />
                     <div className="mt-1 text-xs text-white/60">
-                      Note: Make sure the Google Drive File link is set to 'Anyone with the link can view'.
+                      Note: Make sure the Google Drive File link is set to &lsquo;Anyone with the link can view&rsquo;.
                     </div>
                   </div>
 
@@ -257,7 +274,7 @@ export default function DashboardPage() {
           <div className="card p-6">
             <div className="font-semibold">Note</div>
             <div className="mt-2 text-sm text-white/80 leading-7">
-              If you are paying, please fill the <span className="text-white">same name</span> and <span className="text-white">mobile number</span>
+              If you are paying, please fill the <span className="text-white">same name</span> and <span className="text-white">mobile number</span>{' '}
               that you used for registration.
             </div>
           </div>

@@ -10,6 +10,7 @@ import { psgEmailSuffix, REGISTRATION_CLOSE_ISO } from '@/lib/data';
 import departments from '@/lib/departments';
 import years from '@/lib/years';
 import { apiHandler, httpError, readJson } from '@/lib/apiHandler';
+import { enforceRateLimit, RATE_LIMITS } from '@/lib/rateLimit';
 import {
   isNonEmptyString,
   isValidEmail,
@@ -20,8 +21,9 @@ import {
 } from '@/lib/validation';
 
 export const POST = apiHandler(async (req) => {
+  enforceRateLimit(req, 'register', RATE_LIMITS.register);
   if (Date.now() > new Date(REGISTRATION_CLOSE_ISO).getTime()) {
-    throw httpError(403, 'Registrations are closed (after 26 March 2026).');
+    throw httpError(403, 'Registrations are closed.');
   }
 
   const body = await readJson(req);

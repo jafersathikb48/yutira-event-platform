@@ -1,9 +1,11 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { useRouter } from 'next/navigation';
 import Section from '@/components/Section';
 
 export default function AdminPage() {
+  const router = useRouter();
   const [me, setMe] = useState(null);
 
   const [overview, setOverview] = useState(null);
@@ -30,10 +32,10 @@ export default function AdminPage() {
         loadOverview();
         loadPapers();
       } else {
-        window.location.href = '/login';
+        router.replace('/login');
       }
     })();
-  }, []);
+  }, [router]);
 
   async function loadOverview() {
     try {
@@ -334,7 +336,7 @@ export default function AdminPage() {
                       <button onClick={() => setPayment(u._id, 'workshop', false)} className="px-2 py-1 rounded-lg bg-yellow-500/15 border border-yellow-300/30">Pending</button>
                     </div>
                   </div>
-                  <div className="mt-2 text-xs text-white/70">Current: General {u.general.paymentStatus} • Workshop {u.workshop.paymentStatus}</div>
+                  <div className="mt-2 text-xs text-white/70">Current: General {u.general?.selected ? u.general.paymentStatus : 'not selected'} • Workshop {u.workshop?.selected ? u.workshop.paymentStatus : 'not selected'}</div>
                 </div>
 
                 <div className="card p-4">

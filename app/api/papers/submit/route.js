@@ -3,14 +3,14 @@ import { NextResponse } from 'next/server';
 import dbConnect from '@/lib/mongodb';
 import PaperSubmission from '@/models/PaperSubmission';
 import User from '@/models/User';
-import { requireAuth } from '@/lib/requireAuth';
+import { requireParticipant } from '@/lib/requireAuth';
 import { paperPresentation } from '@/lib/data';
 import years from '@/lib/years';
 import { apiHandler, httpError, readJson } from '@/lib/apiHandler';
 import { isHttpsUrl, isNonEmptyString } from '@/lib/validation';
 
 export const POST = apiHandler(async (req) => {
-  const payload = requireAuth();
+  const payload = await requireParticipant();
   const body = await readJson(req);
   const { title, degree, yearOfStudy, otherAuthors, pdfUrl } = body;
 
@@ -55,7 +55,7 @@ export const POST = apiHandler(async (req) => {
       pdfUrl: pdfUrl.trim(),
       status: 'submitted'
     },
-    { upsert: true, new: true }
+    { upsert: true, returnDocument: 'after' }
   ).lean();
 
   return NextResponse.json({

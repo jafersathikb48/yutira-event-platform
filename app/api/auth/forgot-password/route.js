@@ -6,12 +6,15 @@ import { makeToken, sha256 } from '@/lib/auth';
 import { getAppUrl } from '@/lib/appUrl';
 import { escapeHtml, sendMail, h2, p, button, small } from '@/lib/mailer';
 import { apiHandler, readJson } from '@/lib/apiHandler';
+import { isValidEmail } from '@/lib/validation';
+import { enforceRateLimit, RATE_LIMITS } from '@/lib/rateLimit';
 
 export const POST = apiHandler(async (req) => {
+  enforceRateLimit(req, 'forgotPassword', RATE_LIMITS.forgotPassword);
   const { email } = await readJson(req);
-  if (!email) return NextResponse.json({ error: 'Email required' }, { status: 400 });
+  if (!isValidEmail(email)) return NextResponse.json({ error: 'Please enter a valid email address' }, { status: 400 });
 
-  const emailLower = String(email).toLowerCase().trim();
+  const emailLower = email.toLowerCase().trim();
 
   await dbConnect();
   const user = await User.findOne({ email: emailLower });

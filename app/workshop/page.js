@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import Section from '@/components/Section';
-import { workshop, fees, PAYMENT_LINK } from '@/lib/data';
+import { CONTACT_EMAIL, workshop, fees, PAYMENT_LINK } from '@/lib/data';
 
 export const metadata = { title: 'Workshop | Yutira 2026' };
 
@@ -23,7 +23,7 @@ export default function WorkshopPage() {
               {workshop.sessions.map((s) => (
                 <li key={s.title} className="flex justify-between gap-3">
                   <span>• {s.title}</span>
-                  <span className="text-white/60">{s.duration}</span>
+                  {s.duration ? <span className="text-white/60">{s.duration}</span> : null}
                 </li>
               ))}
             </ul>
@@ -88,12 +88,9 @@ export default function WorkshopPage() {
           <div className="card p-5">
             <div className="font-semibold">Contacts</div>
             <div className="mt-2 text-sm text-white/80">
-              <div>
-                {workshop.c1Name} — {workshop.c1Num}
-              </div>
-              <div>
-                {workshop.c2Name} — {workshop.c2Num}
-              </div>
+              <div>{workshop.c1Name} — {workshop.c1Num}</div>
+              <div>{workshop.c2Name} — {workshop.c2Num}</div>
+              <div className="mt-2">Email: <a className="link" href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></div>
             </div>
           </div>
         </div>

@@ -1,4 +1,6 @@
 import Image from 'next/image';
+import Link from 'next/link';
+import { CONTACT_EMAIL, DEVELOPER, SECRETARIES } from '@/lib/data';
 
 export default function Footer() {
   return (
@@ -21,27 +23,33 @@ export default function Footer() {
         <div className="text-sm text-white/70">
           <div className="font-semibold text-white mb-2">Quick Links</div>
           <ul className="space-y-1">
-            <li><a className="hover:text-white" href="/events">Events</a></li>
-            <li><a className="hover:text-white" href="/workshop">Workshop</a></li>
-            <li><a className="hover:text-white" href="/paper">Paper Presentation</a></li>
-            <li><a className="hover:text-white" href="/faq">FAQ</a></li>
+            <li><Link className="hover:text-white" href="/events">Events</Link></li>
+            <li><Link className="hover:text-white" href="/workshop">Workshop</Link></li>
+            <li><Link className="hover:text-white" href="/paper">Paper Presentation</Link></li>
+            <li><Link className="hover:text-white" href="/faq">FAQ</Link></li>
           </ul>
         </div>
 
         <div className="text-sm text-white/70">
           <div className="font-semibold text-white mb-2">Secretaries</div>
-          <div>Rahul G V</div>
-          <div>+91 XXXXX XXXXX</div><br/>
-          <div>Vinoth Kumar S</div>
-          <div>+91 XXXXX XXXXX</div><br/>
-<div className="font-semibold text-white mb-2">Developer</div>
-<div>Jafer Sathik B</div>
-<div>24i464@psgtech.ac.in</div>
-</div>
-</div>
-<div className="py-4 text-center text-xs text-white/50 border-t border-white/10">
+          <ul className="space-y-1">
+            {SECRETARIES.map((secretary, i) => (
+              <li key={i}>
+                {secretary.name} — {secretary.phone}
+              </li>
+            ))}
+          </ul>
+          <div className="mt-1 mb-4">
+            <a className="hover:text-white" href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
+          </div>
+          <div className="font-semibold text-white mb-2">Developer</div>
+          <div>{DEVELOPER.name}</div>
+          <a className="hover:text-white" href={`mailto:${DEVELOPER.email}`}>{DEVELOPER.email}</a>
+        </div>
+      </div>
+      <div className="py-4 text-center text-xs text-white/50 border-t border-white/10">
         © {new Date().getFullYear()} Yutira
-</div>
+      </div>
     </footer>
   );
 }

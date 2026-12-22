@@ -1,11 +1,11 @@
 'use client';
 
-import { useState } from 'react';
+import { use, useState } from 'react';
 import Section from '@/components/Section';
 import { MIN_PASSWORD_LENGTH, MAX_PASSWORD_LENGTH } from '@/lib/validation';
 
 export default function ResetPasswordPage({ params }) {
-  const token = params.token;
+  const { token } = use(params);
   const [password, setPassword] = useState('');
   const [status, setStatus] = useState({ type: '', message: '' });
   const [loading, setLoading] = useState(false);

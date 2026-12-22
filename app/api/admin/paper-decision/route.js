@@ -6,7 +6,7 @@ import { requireAdmin } from '@/lib/requireAuth';
 import { apiHandler, readJson } from '@/lib/apiHandler';
 
 export const POST = apiHandler(async (req) => {
-  requireAdmin();
+  await requireAdmin();
   const { yutiraId, status, remarks } = await readJson(req);
 
   if (typeof yutiraId !== 'string' || !yutiraId || !['submitted', 'accepted', 'rejected'].includes(status)) {
@@ -18,7 +18,7 @@ export const POST = apiHandler(async (req) => {
   const paper = await PaperSubmission.findOneAndUpdate(
     { yutiraId },
     { $set: { status, remarks: String(remarks || '').trim().slice(0, 1000) } },
-    { new: true }
+    { returnDocument: 'after' }
   );
 
   if (!paper) return NextResponse.json({ error: 'No submission found for this YUTIRA ID' }, { status: 404 });
