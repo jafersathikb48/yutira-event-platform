@@ -110,7 +110,7 @@ GitHub Actions runs lint, tests and the production build on every push and pull 
 
 It was built for this one event: registration closed on 26 March 2026 and abstract submission on 22 March 2026. Payments were confirmed manually by the admin, and there's only one admin account. The rate limits live in memory, so they're per server instance and reset on restart.
 
-Student coordinator and secretary contacts are shown as role placeholders ("Student Coordinator, +91 XXXXX XXXXX") so personal numbers stay out of the repo. The working contact is cea.civil@psgtech.ac.in.
+Contact: cea.civil@psgtech.ac.in.
 
 ## License
 
