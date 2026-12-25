@@ -1,8 +1,8 @@
-<img src="public/yutira-logo.jpeg" alt="Yutira 2026 logo" width="280">
-
 # Yutira Event Platform
 
-[![CI](https://github.com/jafersathikb48/yutira-event-platform/actions/workflows/ci.yml/badge.svg)](https://github.com/jafersathikb48/yutira-event-platform/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow?style=flat-square)](LICENSE) ![Next.js](https://img.shields.io/badge/Next.js-16-000000?style=flat-square&logo=nextdotjs&logoColor=white) ![React](https://img.shields.io/badge/React-19-61DAFB?style=flat-square&logo=react&logoColor=black) ![MongoDB](https://img.shields.io/badge/MongoDB-Mongoose%209-47A248?style=flat-square&logo=mongodb&logoColor=white) ![Tailwind CSS](https://img.shields.io/badge/Tailwind%20CSS-3-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white)
+[![CI](https://img.shields.io/github/actions/workflow/status/jafersathikb48/yutira-event-platform/ci.yml?branch=main&style=flat-square&label=CI)](https://github.com/jafersathikb48/yutira-event-platform/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow?style=flat-square)](LICENSE) ![Next.js](https://img.shields.io/badge/Next.js-16-000000?style=flat-square&logo=nextdotjs&logoColor=white) ![React](https://img.shields.io/badge/React-19-61DAFB?style=flat-square&logo=react&logoColor=black) ![MongoDB](https://img.shields.io/badge/MongoDB-Mongoose%209-47A248?style=flat-square&logo=mongodb&logoColor=white) ![Tailwind CSS](https://img.shields.io/badge/Tailwind%20CSS-3-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white)
+
+<img src="public/yutira-logo.jpeg" alt="Yutira 2026 logo" width="280">
 
 The registration and event-management site I built for Yutira 2026, the national technical symposium of the Department of Civil Engineering at PSG College of Technology (27 and 28 March 2026).
 
@@ -14,7 +14,7 @@ The admin dashboard during the event:
 
 <img src="docs/images/admin-stats.png" alt="Admin dashboard showing 242 total registrations, 142 general paid, 61 workshop paid and 28 paper submissions">
 
-## Features
+## What it does
 
 For participants, the registration form asks for name, college (from a searchable list or typed in), branch, year and whether they want General, Workshop or both, and shows the fee before they submit. PSG email addresses get the PSG rate. The verification link is valid for 24 hours. Once verified, they get a YUTIRA ID (like `YUTIRA0001`) by email along with the payment link.
 
@@ -114,6 +114,4 @@ Contact: cea.civil@psgtech.ac.in.
 
 ## License
 
-[MIT](LICENSE). The Yutira and PSG College of Technology logos, sponsor images and documents in `public/` belong to their owners and aren't covered by the MIT License.
-
-Developed by Jafer Sathik B ([24i464@psgtech.ac.in](mailto:24i464@psgtech.ac.in), [@jafersathikb48](https://github.com/jafersathikb48)).
+[MIT](LICENSE). The Yutira and PSG College of Technology logos, sponsor images and documents in `public/` belong to their owners and aren't covered by the MIT License. Made by [Jafer Sathik B](https://github.com/jafersathikb48).
